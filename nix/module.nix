@@ -1,3 +1,5 @@
+# callApp comes from the flake, so the default builds on this system's pkgs.
+{ callApp }:
 {
   config,
   lib,
@@ -11,7 +13,12 @@ in
   options.services.fiken-mcp = {
     enable = lib.mkEnableOption "fiken-mcp, the Fiken Model Context Protocol server";
 
-    package = lib.mkPackageOption pkgs "fiken-mcp" { };
+    package = lib.mkOption {
+      type = lib.types.package;
+      default = callApp pkgs;
+      defaultText = lib.literalMD "fiken built on `pkgs` with the flake's pinned Go";
+      description = "Package providing the `fiken` binary.";
+    };
 
     user = lib.mkOption {
       type = lib.types.str;

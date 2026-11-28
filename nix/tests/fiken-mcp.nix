@@ -1,7 +1,6 @@
 {
   pkgs,
   lib,
-  fiken-mcp,
   module,
   ...
 }:
@@ -13,8 +12,6 @@
     { ... }:
     {
       imports = [ module ];
-
-      nixpkgs.overlays = [ (final: prev: { fiken-mcp = fiken-mcp; }) ];
 
       # Minimal token file — the MCP server starts and serves
       # tools/list without ever calling the Fiken API in this test.
