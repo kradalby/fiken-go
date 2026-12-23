@@ -55,7 +55,7 @@ in
       '';
     };
 
-    listen = lib.mkOption {
+    listenAddr = lib.mkOption {
       type = lib.types.str;
       default = "127.0.0.1:8765";
       description = ''
@@ -112,8 +112,8 @@ in
   config = lib.mkIf cfg.enable {
     assertions = [
       {
-        assertion = !(cfg.tsnet.enable && cfg.listen != "127.0.0.1:8765");
-        message = "services.fiken-mcp: cannot set both tsnet.enable and a custom `listen` address. tsnet replaces the plain HTTP listener.";
+        assertion = !(cfg.tsnet.enable && cfg.listenAddr != "127.0.0.1:8765");
+        message = "services.fiken-mcp: cannot set both tsnet.enable and a custom `listenAddr`. tsnet replaces the plain HTTP listener.";
       }
     ];
 
@@ -149,7 +149,7 @@ in
           if cfg.tsnet.enable then
             "--tsnet --tsnet-hostname ${lib.escapeShellArg cfg.tsnet.hostname} --tsnet-state-dir ${lib.escapeShellArg "${cfg.dataDir}/tsnet"}"
           else
-            "--transport=http --listen ${lib.escapeShellArg cfg.listen} --mode=${cfg.mode}"
+            "--transport=http --listen-addr ${lib.escapeShellArg cfg.listenAddr} --mode=${cfg.mode}"
         }
       '';
 

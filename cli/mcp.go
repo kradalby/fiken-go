@@ -22,7 +22,7 @@ func AddMCP(root *ff.Command, stdout, stderr io.Writer, sf *sessionFactory) erro
 	var (
 		mode          string
 		transport     string
-		listen        string
+		listenAddr    string
 		enableAtt     bool
 		attachDir     string
 		tsnetEnable   bool
@@ -33,7 +33,7 @@ func AddMCP(root *ff.Command, stdout, stderr io.Writer, sf *sessionFactory) erro
 	)
 	set.StringVar(&mode, 0, "mode", "read-only", "read-only | read-write (ignored when --tsnet)")
 	set.StringVar(&transport, 0, "transport", "stdio", "stdio | http (ignored when --tsnet)")
-	set.StringVar(&listen, 0, "listen", ":8765", "HTTP listen address (ignored when --tsnet)")
+	set.StringVar(&listenAddr, 0, "listen-addr", ":8765", "HTTP listen address (ignored when --tsnet)")
 	set.BoolVar(&enableAtt, 0, "enable-attachments", "Expose multipart attachment ops (tsnet/http: requires --attachments-dir)")
 	set.StringVar(&attachDir, 0, "attachments-dir", "", "Confine attachment file_path to paths relative to this directory")
 	set.BoolVar(&tsnetEnable, 0, "tsnet", "Serve MCP over Tailscale (tsnet); disables stdio/HTTP")
@@ -87,7 +87,7 @@ func AddMCP(root *ff.Command, stdout, stderr io.Writer, sf *sessionFactory) erro
 				return err
 			}
 			if transport == "http" {
-				return mcp.RunHTTP(ctx, srv, listen)
+				return mcp.RunHTTP(ctx, srv, listenAddr)
 			}
 			return mcp.RunStdio(ctx, srv)
 		},

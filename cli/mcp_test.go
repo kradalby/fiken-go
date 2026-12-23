@@ -16,7 +16,7 @@ func TestMCPNetworkAttachmentsNeedDir(t *testing.T) {
 		args []string
 	}{
 		{"tsnet", []string{"--tsnet", "--tsnet-state-dir", t.TempDir()}},
-		{"http", []string{"--transport=http", "--listen=127.0.0.1:0"}},
+		{"http", []string{"--transport=http", "--listen-addr=127.0.0.1:0"}},
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
