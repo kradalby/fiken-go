@@ -27,7 +27,7 @@ fiken --lang=nb companies list --help
 
 ```bash
 fiken mcp                                                        # stdio, read-only
-fiken mcp --mode=read-write --transport=http --listen=:8765      # HTTP
+fiken mcp --mode=read-write --transport=http --listen-addr=:8765 # HTTP
 fiken mcp --tsnet --tsnet-hostname fiken-mcp                     # tailnet
 
 # Claude Desktop / Code:

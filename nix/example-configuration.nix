@@ -16,7 +16,7 @@
   services.fiken-mcp = {
     enable = true;
     mode = "read-only";
-    listen = "127.0.0.1:8765";
+    listenAddr = "127.0.0.1:8765";
     fikenTokenFile = "/run/secrets/fiken-token";
   };
 
