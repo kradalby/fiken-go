@@ -48,6 +48,9 @@
           goSource = inputs.go;
           package = fiken;
           embedDirs = [ (./. + "/i18n/locales") ];
+          prettier = true;
+          # The spec is upstream's file.
+          treefmtExtra.settings.global.excludes = [ "api/**" ];
         };
         tools = kn.goDevTools common;
       in
@@ -73,6 +76,7 @@
             common
             // {
               extraSrc = [ (./. + "/api/fiken-openapi.yaml") ];
+              preGen = "go run ./cmd/fiken-spec-lint -ignore startTime,endTime";
               nativeCheckInputs = [
                 tools.gofumpt
                 tools.gotools
